@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Learning Path</title>
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#/"><span class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 11l8-4M8 13l8 4"/></svg></span><span class="t">Learning Path Recomendation System</span></a>
+    <nav aria-label="Main">
+      <a href="#/" data-route="dashboard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a href="#/plan" data-route="plan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>Planner</a>
+      <a href="#/graph" data-route="graph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7 11l10-5M7 13l10 5"/></svg>Dependency graph</a>
+      <a href="#/how" data-route="how"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>How it works</a>
+    </nav>
+    <button id="theme" class="btn side-foot" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg><span id="theme-label"></span></button>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <section id="v-dashboard"><p class="hint">Loading…</p></section>
+
+    <section id="v-plan" hidden>
+      <div class="page-head"><div><h1>Planner</h1><p class="lead">Choose a goal, set your time and mark what you know. The plan updates as you go.</p></div>
+        <button id="print" class="btn" type="button" disabled>Print plan</button></div>
+      <div class="split">
+        <form id="form" class="panel side" aria-label="Plan inputs" onsubmit="return false">
+          <div class="field"><label for="goal">Learning goal</label><select id="goal"></select></div>
+          <div class="field">
+            <label for="hours">Study time (hours)</label>
+            <div class="row"><input id="range" type="range" min="0" max="200" step="0.5" aria-label="Study time slider">
+            <input id="hours" type="number" min="0" max="100000" step="0.5" inputmode="decimal"></div>
+            <p id="need" class="hint"></p>
+          </div>
+          <fieldset class="field">
+            <legend>Topics you already know <span id="kcount" class="hint"></span></legend>
+            <p class="hint">Marking a topic as known assumes you also understand its prerequisites, so they are not added to your plan.</p>
+          <input id="filter" type="search" placeholder="Filter topics" aria-label="Filter topics">
+            <div id="known"></div>
+            <button id="clear" class="btn" type="button">Clear selection</button>
+          </fieldset>
+        </form>
+        <div>
+          <div id="print-head" class="print-only"></div>
+          <div id="result" aria-live="polite" aria-busy="true"><p class="hint">Planning…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-graph" hidden>
+      <div class="page-head"><div><h1>Dependency graph</h1>
+        <p class="lead">Arrows point from a prerequisite to the topic that needs it. Select a topic to trace what it needs and what it unlocks.</p></div></div>
+      <div class="toolbar">
+        <label>Show <select id="g-scope"></select></label>
+        <label>Inspect <select id="g-topic"></select></label>
+        <div class="zoom" role="group" aria-label="Graph view controls">
+          <button class="btn" id="z-in" type="button" aria-label="Zoom in">+</button>
+          <button class="btn" id="z-out" type="button" aria-label="Zoom out">&minus;</button>
+          <button class="btn" id="z-fit" type="button">Fit</button>
+          <button class="btn" id="z-reset" type="button">Reset</button>
+        </div>
+      </div>
+      <ul class="legend" aria-label="Legend">
+        <li><i class="sw known"></i>Known</li><li><i class="sw planned"></i>Planned</li>
+        <li><i class="sw available"></i>Available now</li><li><i class="sw locked"></i>Locked</li>
+      </ul>
+      <div class="graph-stage" id="g-stage">
+        <div id="cy" class="panel" role="img" aria-label="Topic dependency graph. Use the Inspect menu to explore topics with a keyboard."></div>
+        <aside id="inspect" class="panel" aria-live="polite" hidden></aside>
+      </div>
+    </section>
+
+    <section id="v-how" hidden>
+      <div class="page-head"><div><h1>How it works</h1>
+        <p class="lead">Every recommendation is computed by C code in the server. Each algorithm has one job.</p></div></div>
+      <ul class="algos"><li class="algo"><span class="num" aria-hidden="true">1</span><h2>Breadth-first search</h2><p class="role">Finds the required topics</p><p>Walks backwards from the goal along prerequisite links to collect every topic you still need. A topic you mark as known is treated as mastered together with its own prerequisites, so the search stops there. It also lists what a topic unlocks.</p></li><li class="algo"><span class="num" aria-hidden="true">2</span><h2>Depth-first search</h2><p class="role">Checks the data and measures depth</p><p>Detects circular dependencies when the server starts and reports the cycle. It also measures each topic&rsquo;s depth in the prerequisite chain; the graph uses that depth as its column.</p></li><li class="algo"><span class="num" aria-hidden="true">3</span><h2>Topological sort</h2><p class="role">Sets the study order</p><p>Orders the chosen topics so every topic comes after its prerequisites. When several are ready at once, higher value per hour goes first.</p></li><li class="algo"><span class="num" aria-hidden="true">4</span><h2>Dijkstra&rsquo;s algorithm</h2><p class="role">Explains the cheapest route</p><p>Finds the lowest-effort chain to the goal using difficulty-weighted hours. It gives a lower bound on the effort of the required topics, but does not choose the required topics, because one chain never covers every prerequisite.</p></li><li class="algo"><span class="num" aria-hidden="true">5</span><h2>0/1 knapsack (dynamic programming)</h2><p class="role">Spends leftover time on extras</p><p>Picks the optional extra topics with the highest total value for the time left. It is provably optimal when no extra depends on another extra; otherwise extras are added in rounds and the plan says so.</p></li></ul>
+      <h2 class="sec">How they fit together</h2>
+      <ol class="flow" aria-label="Recommendation pipeline">
+        <li>Goal, known topics, hours</li><li class="arr" aria-hidden="true">&rarr;</li><li>BFS: required topics</li><li class="arr" aria-hidden="true">&rarr;</li><li>Knapsack: extras</li><li class="arr" aria-hidden="true">&rarr;</li><li>Topological sort: order</li><li class="arr" aria-hidden="true">&rarr;</li><li>Validator: prerequisite check</li>
+      </ol>
+      <p class="hint" style="margin:-.6rem 0 1.4rem">DFS validates the topic data at startup and sets the graph layout. Dijkstra explains the cheapest route. Neither one decides what is required.</p>
+      <div class="panel note"><h2>What is guaranteed</h2><p>A plan never schedules a topic before its prerequisites, and a validator re-checks this before every response. If your time is shorter than the goal needs, you get a partial plan that is valid but best-effort, never presented as optimal or as reaching the goal.</p></div>
+    </section>
+  </main>
+</div>
+<script src="lib/cytoscape.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

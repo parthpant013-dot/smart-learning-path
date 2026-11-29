@@ -1,0 +1,723 @@
+{
+  "topics": [
+    {
+      "id": "prog-basics",
+      "name": "Programming Basics",
+      "category": "Foundations",
+      "hours": 10,
+      "value": 8,
+      "difficulty": 1,
+      "prereqs": [],
+      "description": "Variables, control flow, functions and basic I/O."
+    },
+    {
+      "id": "discrete-math",
+      "name": "Discrete Mathematics",
+      "category": "Foundations",
+      "hours": 12,
+      "value": 7,
+      "difficulty": 2,
+      "prereqs": [],
+      "description": "Logic, sets, relations, induction and counting."
+    },
+    {
+      "id": "linear-algebra",
+      "name": "Linear Algebra",
+      "category": "Foundations",
+      "hours": 14,
+      "value": 8,
+      "difficulty": 3,
+      "prereqs": [],
+      "description": "Vectors, matrices, eigenvalues and transformations."
+    },
+    {
+      "id": "calculus",
+      "name": "Calculus",
+      "category": "Foundations",
+      "hours": 12,
+      "value": 7,
+      "difficulty": 3,
+      "prereqs": [],
+      "description": "Limits, derivatives, integrals and partial derivatives."
+    },
+    {
+      "id": "probability",
+      "name": "Probability & Statistics",
+      "category": "Foundations",
+      "hours": 14,
+      "value": 9,
+      "difficulty": 3,
+      "prereqs": [
+        "calculus"
+      ],
+      "description": "Distributions, expectation, Bayes rule, estimation."
+    },
+    {
+      "id": "complexity",
+      "name": "Time Complexity & Big-O",
+      "category": "DSA",
+      "hours": 4,
+      "value": 9,
+      "difficulty": 2,
+      "prereqs": [
+        "prog-basics",
+        "discrete-math"
+      ],
+      "description": "Analysing running time and space of algorithms."
+    },
+    {
+      "id": "arrays-strings",
+      "name": "Arrays & Strings",
+      "category": "DSA",
+      "hours": 6,
+      "value": 8,
+      "difficulty": 1,
+      "prereqs": [
+        "prog-basics"
+      ],
+      "description": "Indexing, iteration, slicing and string handling."
+    },
+    {
+      "id": "recursion",
+      "name": "Recursion",
+      "category": "DSA",
+      "hours": 5,
+      "value": 8,
+      "difficulty": 2,
+      "prereqs": [
+        "prog-basics"
+      ],
+      "description": "Self-referential functions, base cases, call stack."
+    },
+    {
+      "id": "linked-lists",
+      "name": "Linked Lists",
+      "category": "DSA",
+      "hours": 5,
+      "value": 6,
+      "difficulty": 2,
+      "prereqs": [
+        "arrays-strings"
+      ],
+      "description": "Pointer-based sequences and their operations."
+    },
+    {
+      "id": "stacks-queues",
+      "name": "Stacks & Queues",
+      "category": "DSA",
+      "hours": 4,
+      "value": 7,
+      "difficulty": 2,
+      "prereqs": [
+        "arrays-strings"
+      ],
+      "description": "LIFO and FIFO structures and their uses."
+    },
+    {
+      "id": "hash-tables",
+      "name": "Hash Tables",
+      "category": "DSA",
+      "hours": 5,
+      "value": 8,
+      "difficulty": 2,
+      "prereqs": [
+        "arrays-strings",
+        "complexity"
+      ],
+      "description": "Hash functions, collisions, O(1) lookups."
+    },
+    {
+      "id": "sorting-searching",
+      "name": "Sorting & Searching",
+      "category": "DSA",
+      "hours": 8,
+      "value": 9,
+      "difficulty": 2,
+      "prereqs": [
+        "arrays-strings",
+        "complexity",
+        "recursion"
+      ],
+      "description": "Merge/quick sort and binary search."
+    },
+    {
+      "id": "trees",
+      "name": "Trees & BSTs",
+      "category": "DSA",
+      "hours": 8,
+      "value": 9,
+      "difficulty": 3,
+      "prereqs": [
+        "linked-lists",
+        "recursion"
+      ],
+      "description": "Binary trees, BSTs, traversals and balancing ideas."
+    },
+    {
+      "id": "heaps",
+      "name": "Heaps & Priority Queues",
+      "category": "DSA",
+      "hours": 5,
+      "value": 7,
+      "difficulty": 3,
+      "prereqs": [
+        "trees"
+      ],
+      "description": "Binary heaps and priority queue operations."
+    },
+    {
+      "id": "graphs",
+      "name": "Graph Representations",
+      "category": "DSA",
+      "hours": 9,
+      "value": 9,
+      "difficulty": 3,
+      "prereqs": [
+        "trees",
+        "stacks-queues"
+      ],
+      "description": "Adjacency lists/matrices, directed vs undirected graphs."
+    },
+    {
+      "id": "graph-traversal",
+      "name": "BFS & DFS",
+      "category": "DSA",
+      "hours": 6,
+      "value": 9,
+      "difficulty": 3,
+      "prereqs": [
+        "graphs"
+      ],
+      "description": "Breadth-first and depth-first traversal and applications."
+    },
+    {
+      "id": "shortest-paths",
+      "name": "Shortest Paths",
+      "category": "DSA",
+      "hours": 7,
+      "value": 8,
+      "difficulty": 4,
+      "prereqs": [
+        "graph-traversal",
+        "heaps"
+      ],
+      "description": "Dijkstra and path-finding on weighted graphs."
+    },
+    {
+      "id": "dynamic-programming",
+      "name": "Dynamic Programming",
+      "category": "DSA",
+      "hours": 14,
+      "value": 10,
+      "difficulty": 5,
+      "prereqs": [
+        "recursion",
+        "arrays-strings"
+      ],
+      "description": "Overlapping subproblems, memoisation, tabulation."
+    },
+    {
+      "id": "greedy",
+      "name": "Greedy Algorithms",
+      "category": "DSA",
+      "hours": 6,
+      "value": 7,
+      "difficulty": 3,
+      "prereqs": [
+        "sorting-searching"
+      ],
+      "description": "Locally optimal choices and exchange arguments."
+    },
+    {
+      "id": "algorithm-design",
+      "name": "Algorithm Design Techniques",
+      "category": "DSA",
+      "hours": 8,
+      "value": 9,
+      "difficulty": 4,
+      "prereqs": [
+        "dynamic-programming",
+        "shortest-paths",
+        "greedy",
+        "hash-tables"
+      ],
+      "description": "Choosing and combining paradigms to solve new problems."
+    },
+    {
+      "id": "tries",
+      "name": "Tries",
+      "category": "DSA",
+      "hours": 4,
+      "value": 5,
+      "difficulty": 3,
+      "prereqs": [
+        "trees",
+        "hash-tables"
+      ],
+      "description": "Prefix trees for fast string lookup."
+    },
+    {
+      "id": "union-find",
+      "name": "Union-Find (DSU)",
+      "category": "DSA",
+      "hours": 4,
+      "value": 6,
+      "difficulty": 3,
+      "prereqs": [
+        "trees"
+      ],
+      "description": "Disjoint sets with path compression."
+    },
+    {
+      "id": "mst",
+      "name": "Minimum Spanning Trees",
+      "category": "DSA",
+      "hours": 5,
+      "value": 6,
+      "difficulty": 4,
+      "prereqs": [
+        "graph-traversal",
+        "union-find",
+        "greedy"
+      ],
+      "description": "Kruskal and Prim algorithms."
+    },
+    {
+      "id": "backtracking",
+      "name": "Backtracking",
+      "category": "DSA",
+      "hours": 6,
+      "value": 6,
+      "difficulty": 3,
+      "prereqs": [
+        "recursion"
+      ],
+      "description": "Systematic search with pruning (N-Queens, subsets)."
+    },
+    {
+      "id": "html-css",
+      "name": "HTML & CSS",
+      "category": "Web",
+      "hours": 8,
+      "value": 8,
+      "difficulty": 1,
+      "prereqs": [],
+      "description": "Page structure, styling, flexbox and grid."
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "Web",
+      "hours": 14,
+      "value": 10,
+      "difficulty": 2,
+      "prereqs": [
+        "prog-basics"
+      ],
+      "description": "Language core, closures, async/await."
+    },
+    {
+      "id": "git",
+      "name": "Git & Version Control",
+      "category": "Web",
+      "hours": 3,
+      "value": 7,
+      "difficulty": 1,
+      "prereqs": [],
+      "description": "Commits, branches, merging and collaboration."
+    },
+    {
+      "id": "dom",
+      "name": "DOM & Browser APIs",
+      "category": "Web",
+      "hours": 6,
+      "value": 8,
+      "difficulty": 2,
+      "prereqs": [
+        "html-css",
+        "javascript"
+      ],
+      "description": "Manipulating pages, events and fetch."
+    },
+    {
+      "id": "http-basics",
+      "name": "HTTP & REST Concepts",
+      "category": "Web",
+      "hours": 5,
+      "value": 8,
+      "difficulty": 2,
+      "prereqs": [
+        "javascript"
+      ],
+      "description": "Requests, responses, status codes, REST principles."
+    },
+    {
+      "id": "responsive-design",
+      "name": "Responsive Design",
+      "category": "Web",
+      "hours": 5,
+      "value": 6,
+      "difficulty": 2,
+      "prereqs": [
+        "html-css"
+      ],
+      "description": "Media queries and mobile-first layouts."
+    },
+    {
+      "id": "frontend-framework",
+      "name": "React Fundamentals",
+      "category": "Web",
+      "hours": 14,
+      "value": 9,
+      "difficulty": 3,
+      "prereqs": [
+        "dom"
+      ],
+      "description": "Components, state, props and hooks."
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "Web",
+      "hours": 8,
+      "value": 8,
+      "difficulty": 3,
+      "prereqs": [
+        "javascript",
+        "http-basics"
+      ],
+      "description": "Server-side JavaScript and the npm ecosystem."
+    },
+    {
+      "id": "databases-sql",
+      "name": "Databases & SQL",
+      "category": "Web",
+      "hours": 8,
+      "value": 8,
+      "difficulty": 3,
+      "prereqs": [
+        "prog-basics"
+      ],
+      "description": "Relational modelling, queries and joins."
+    },
+    {
+      "id": "rest-api",
+      "name": "Building REST APIs",
+      "category": "Web",
+      "hours": 8,
+      "value": 9,
+      "difficulty": 3,
+      "prereqs": [
+        "nodejs",
+        "databases-sql"
+      ],
+      "description": "Routing, validation and persistence."
+    },
+    {
+      "id": "auth-security",
+      "name": "Authentication & Security",
+      "category": "Web",
+      "hours": 6,
+      "value": 8,
+      "difficulty": 4,
+      "prereqs": [
+        "rest-api"
+      ],
+      "description": "Sessions, tokens, hashing, OWASP basics."
+    },
+    {
+      "id": "deployment",
+      "name": "Deployment",
+      "category": "Web",
+      "hours": 5,
+      "value": 7,
+      "difficulty": 3,
+      "prereqs": [
+        "git",
+        "rest-api"
+      ],
+      "description": "Hosting, environment config and CI basics."
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "Web",
+      "hours": 6,
+      "value": 6,
+      "difficulty": 3,
+      "prereqs": [
+        "javascript"
+      ],
+      "description": "Static typing for JavaScript projects."
+    },
+    {
+      "id": "testing-web",
+      "name": "Web Testing",
+      "category": "Web",
+      "hours": 5,
+      "value": 6,
+      "difficulty": 3,
+      "prereqs": [
+        "javascript"
+      ],
+      "description": "Unit and integration testing practices."
+    },
+    {
+      "id": "fullstack-app",
+      "name": "Full-Stack Web Application",
+      "category": "Web",
+      "hours": 12,
+      "value": 10,
+      "difficulty": 4,
+      "prereqs": [
+        "frontend-framework",
+        "rest-api",
+        "auth-security"
+      ],
+      "description": "Build and ship an end-to-end application."
+    },
+    {
+      "id": "python-ds",
+      "name": "Python for Data Science",
+      "category": "ML",
+      "hours": 8,
+      "value": 9,
+      "difficulty": 2,
+      "prereqs": [
+        "prog-basics"
+      ],
+      "description": "NumPy, pandas and notebooks."
+    },
+    {
+      "id": "data-viz",
+      "name": "Data Visualisation",
+      "category": "ML",
+      "hours": 4,
+      "value": 5,
+      "difficulty": 2,
+      "prereqs": [
+        "python-ds"
+      ],
+      "description": "Plotting and communicating data."
+    },
+    {
+      "id": "supervised",
+      "name": "Supervised Learning",
+      "category": "ML",
+      "hours": 12,
+      "value": 10,
+      "difficulty": 3,
+      "prereqs": [
+        "python-ds",
+        "linear-algebra",
+        "probability"
+      ],
+      "description": "Regression, classification and decision trees."
+    },
+    {
+      "id": "model-eval",
+      "name": "Model Evaluation",
+      "category": "ML",
+      "hours": 5,
+      "value": 8,
+      "difficulty": 3,
+      "prereqs": [
+        "supervised"
+      ],
+      "description": "Cross-validation, metrics, over/underfitting."
+    },
+    {
+      "id": "feature-eng",
+      "name": "Feature Engineering",
+      "category": "ML",
+      "hours": 5,
+      "value": 7,
+      "difficulty": 3,
+      "prereqs": [
+        "python-ds",
+        "probability"
+      ],
+      "description": "Cleaning, encoding and scaling features."
+    },
+    {
+      "id": "optimization",
+      "name": "Gradient Descent & Optimization",
+      "category": "ML",
+      "hours": 6,
+      "value": 9,
+      "difficulty": 4,
+      "prereqs": [
+        "calculus",
+        "linear-algebra"
+      ],
+      "description": "Loss functions and gradient-based training."
+    },
+    {
+      "id": "neural-networks",
+      "name": "Neural Networks",
+      "category": "ML",
+      "hours": 12,
+      "value": 10,
+      "difficulty": 4,
+      "prereqs": [
+        "optimization",
+        "supervised"
+      ],
+      "description": "Perceptrons, backpropagation, activation functions."
+    },
+    {
+      "id": "unsupervised",
+      "name": "Unsupervised Learning",
+      "category": "ML",
+      "hours": 8,
+      "value": 7,
+      "difficulty": 3,
+      "prereqs": [
+        "python-ds",
+        "linear-algebra"
+      ],
+      "description": "Clustering and dimensionality reduction."
+    },
+    {
+      "id": "deep-learning",
+      "name": "Deep Learning Frameworks",
+      "category": "ML",
+      "hours": 10,
+      "value": 9,
+      "difficulty": 4,
+      "prereqs": [
+        "neural-networks"
+      ],
+      "description": "PyTorch/TensorFlow, CNNs and sequence models."
+    },
+    {
+      "id": "applied-ml",
+      "name": "Applied Machine Learning",
+      "category": "ML",
+      "hours": 12,
+      "value": 10,
+      "difficulty": 4,
+      "prereqs": [
+        "model-eval",
+        "neural-networks",
+        "feature-eng"
+      ],
+      "description": "Take a real dataset from raw data to a deployed model."
+    },
+    {
+      "id": "cp-basics",
+      "name": "Contest Setup & Fast I/O",
+      "category": "CP",
+      "hours": 4,
+      "value": 6,
+      "difficulty": 1,
+      "prereqs": [
+        "prog-basics"
+      ],
+      "description": "Templates, fast input and contest platforms."
+    },
+    {
+      "id": "number-theory",
+      "name": "Number Theory",
+      "category": "CP",
+      "hours": 9,
+      "value": 8,
+      "difficulty": 3,
+      "prereqs": [
+        "discrete-math",
+        "cp-basics"
+      ],
+      "description": "Modular arithmetic, primes, gcd, sieve."
+    },
+    {
+      "id": "combinatorics",
+      "name": "Combinatorics",
+      "category": "CP",
+      "hours": 7,
+      "value": 7,
+      "difficulty": 3,
+      "prereqs": [
+        "discrete-math"
+      ],
+      "description": "Counting, binomials and inclusion-exclusion."
+    },
+    {
+      "id": "binary-search-cp",
+      "name": "Binary Search on Answer",
+      "category": "CP",
+      "hours": 4,
+      "value": 8,
+      "difficulty": 3,
+      "prereqs": [
+        "sorting-searching"
+      ],
+      "description": "Monotonic predicates and parametric search."
+    },
+    {
+      "id": "prefix-sums",
+      "name": "Prefix Sums & Two Pointers",
+      "category": "CP",
+      "hours": 4,
+      "value": 8,
+      "difficulty": 2,
+      "prereqs": [
+        "arrays-strings"
+      ],
+      "description": "Range queries and sliding windows."
+    },
+    {
+      "id": "segment-tree",
+      "name": "Segment Trees",
+      "category": "CP",
+      "hours": 8,
+      "value": 8,
+      "difficulty": 4,
+      "prereqs": [
+        "trees",
+        "prefix-sums"
+      ],
+      "description": "Range queries with point and range updates."
+    },
+    {
+      "id": "cp-dp",
+      "name": "Advanced DP",
+      "category": "CP",
+      "hours": 12,
+      "value": 9,
+      "difficulty": 5,
+      "prereqs": [
+        "dynamic-programming",
+        "trees"
+      ],
+      "description": "Bitmask DP, tree DP and optimisations."
+    },
+    {
+      "id": "graph-algos-cp",
+      "name": "Advanced Graph Algorithms",
+      "category": "CP",
+      "hours": 10,
+      "value": 9,
+      "difficulty": 5,
+      "prereqs": [
+        "shortest-paths",
+        "union-find"
+      ],
+      "description": "Topological order, SCC, flows and LCA."
+    },
+    {
+      "id": "contest-ready",
+      "name": "Contest-Ready Problem Solving",
+      "category": "CP",
+      "hours": 8,
+      "value": 10,
+      "difficulty": 4,
+      "prereqs": [
+        "cp-dp",
+        "graph-algos-cp",
+        "number-theory",
+        "binary-search-cp"
+      ],
+      "description": "Time management, patterns and virtual contests."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "goals": [
+    {
+      "id": "machine-learning",
+      "name": "Machine Learning",
+      "description": "Go from Python and maths to applied neural-network projects.",
+      "target_topic": "applied-ml",
+      "optional_topics": [
+        "data-viz",
+        "unsupervised",
+        "deep-learning"
+      ]
+    },
+    {
+      "id": "dsa",
+      "name": "Data Structures & Algorithms",
+      "description": "Master core structures and algorithm design paradigms.",
+      "target_topic": "algorithm-design",
+      "optional_topics": [
+        "tries",
+        "union-find",
+        "mst",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "web-dev",
+      "name": "Web Development",
+      "description": "Build and secure a full-stack web application.",
+      "target_topic": "fullstack-app",
+      "optional_topics": [
+        "responsive-design",
+        "typescript",
+        "testing-web",
+        "deployment",
+        "git"
+      ]
+    },
+    {
+      "id": "competitive-programming",
+      "name": "Competitive Programming",
+      "description": "Prepare for contests with advanced algorithms and fast problem solving.",
+      "target_topic": "contest-ready",
+      "optional_topics": [
+        "segment-tree",
+        "combinatorics",
+        "backtracking",
+        "mst"
+      ]
+    }
+  ]
+}

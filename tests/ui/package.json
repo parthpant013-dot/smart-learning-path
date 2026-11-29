@@ -1,0 +1,1 @@
+{ "name": "slp-ui-tests", "private": true, "description": "Optional developer-only frontend tests. Not part of the application.", "devDependencies": { "jsdom": "^24.0.0" } }
