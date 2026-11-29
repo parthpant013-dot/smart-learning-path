@@ -1,4 +1,5 @@
 /* bfs.c - breadth-first search over the prerequisite graph. */
+
 #include "algorithms.h"
 
 /* The output array doubles as the BFS queue, so no extra allocation is needed. */
@@ -37,7 +38,7 @@ int bfs_prereq_closure(const Graph *g, int start, const bool *known,
 int bfs_dependents(const Graph *g, int start, int *nodes, int *depth, int max) {
     int n = bfs_walk(g, start, true, NULL, nodes, depth, max);
     if (n <= 0) return n;
-    /* drop `start` (always first) so only unlocked topics are returned */
+    
     for (int i = 1; i < n; i++) { nodes[i - 1] = nodes[i]; depth[i - 1] = depth[i]; }
     return n - 1;
 }
